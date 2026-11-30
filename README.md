@@ -21,12 +21,12 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 | | |
 |---|---|
-| Nomor kasus | `<isi: nomor>` |
-| Jenis UMKM | `<isi: jenis UMKM dari bank kasus>` |
-| Kelompok kasus | `<isi: misalnya Antrean & status order>` |
-| Masalah utama (bank kasus) | `<isi: salin persis>` |
-| Masalah utama (kalimatku) | `<isi: satu kalimat yang menyebut siapa yang rugi dan kapan masalah itu terjadi>` |
-| Tantangan Bonus | `<isi: salin dari bank kasus>` |
+| Nomor kasus | `<17>` |
+| Jenis UMKM | `<toko baju thrift>` |
+| Kelompok kasus | `<katalog & pemcarian>` |
+| Masalah utama (bank kasus) | `<setiap barang unik sulit di cari pembeli>` |
+| Masalah utama (kalimatku) | `<Toko pakaian thrift memiliki barang yang unik dan biasanya hanya tersedia satu item untuk setiap model atau ukuran. Pembeli kesulitan menemukan barang yang sesuai dengan ukuran, harga, dan kategori yang diinginkan karena belum tersedia katalog dengan fitur pencarian dan filter yang memudahkan.>` |
+| Tantangan Bonus | `<Wishlist + pesan via WhatsApp dengan detail barang otomatis>` |
 
 ## 3. Data lapangan: rencana dan realisasi
 
