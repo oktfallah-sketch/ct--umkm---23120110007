@@ -128,9 +128,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | `<Informasi produk pakaian thrift perlu disusun secara terstruktur berdasarkan nama, foto, ukuran, harga, dan kategori.>` | `<2 dari 3>` | `<N1: Setiap pakaian memiliki model dan ukuran berbeda. N2: Data pakaian perlu dimasukkan ke katalog dengan informasi lengkap.>` | `<FW1: Menyediakan katalog dengan atribut nama produk, foto, ukuran, harga, dan kategori.>` |
+| P2 | `<Pembeli membutuhkan pencarian dan penyaringan produk berdasarkan ukuran, harga, dan kategori.>` | `<2 dari 3>` | `<N2: Admin sering memeriksa barang satu per satu ketika pelanggan bertanya. N3: Pembeli kesulitan menemukan pakaian sesuai ukuran, harga, dan kategori.>` | `<FW2: Menyediakan filter ukuran, harga, dan kategori.>` |
+| P3 | `<Informasi status ketersediaan barang harus diperbarui agar pembeli tidak memilih produk yang sudah terjual.>` | `<2 dari 3>` | `<N1: Status barang perlu diperbarui secara manual setelah terjual. N3: Pembeli pernah menemukan barang yang diinginkan ternyata sudah terjual.>` | `<FW3: Menyediakan status barang tersedia dan terjual.>` |
 
 ### 5.2 Model data
 
@@ -138,34 +138,45 @@ Diagram (dianjurkan). Ganti nama entitas dan atribut:
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
-    }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
-    }
-```
+    KATEGORI ||--o{ PRODUK : "memiliki"
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+    KATEGORI {
+        string id_kategori PK
+        string nama_kategori
+        string deskripsi
+    }
+
+    PRODUK {
+        string id_produk PK
+        string id_kategori FK
+        string nama_produk
+        string ukuran
+        int harga
+        string foto
+        string status
+    }
+
+
+Hubungan antarentitas (satu kalimat): `<Entitas KATEGORI memiliki hubungan satu ke banyak dengan entitas PRODUK, artinya satu kategori dapat memiliki banyak produk pakaian, sedangkan setiap produk hanya memiliki satu kategori.>`
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| `<KATEGORI>` | `id_kategori (PK) | `<String> | `<KTG001>` | `<FW1, FW2>` |
+| `<KATEGORI>` | `<nama_kategori>` | `<String>` | `<Hoodie>` | `<FW1, FW2>` |
+| `<KATEGORI>` | `<deskripsi>` | `<String>` | `<Pakaian atasan>` | `<FW1>` |
+| `<PRODUK>` | `<id_produk>` (PK) | `<String>` | `<PRD001>` | `<FW1, FW2, FW3>` |
+| `<PRODUK>` | `<id_kategori>`(FK) | `<String>` | `<KTG001>` | `<FW1, FW2>` |
+| `<PRODUK>` | `<nama_produk>` | `<String>` | `<Hoodie Vintage>` | `<FW1, FW2>` |
+| `<PRODUK>` | `<ukuran>` | `<String>` | `<L>` | `<FW1, FW2>` |
+| `<PRODUK>` | `<harga>` | `<Integer>` | `<75000>` | `<FW1, FW2>` |
+| `<PRODUK>` | `<foto>` | `<String>` | `<hoodie.jpg>` | `<FW1>` |
+| `<PRODUK>` | `<status>` | `<String>` | `<tersedia>` | `<FW1, FW3>` |
+
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| `<Wishlist atau daftar produk favorit>` | `<Tidak dimasukkan ke dalam fitur utama karena wishlist merupakan fitur bonus pada kasus nomor 17. Pengembangan difokuskan terlebih dahulu pada FW1, yaitu katalog produk.>` |
+| `<Pemesanan melalui WhatsApp dengan detail barang otomatis>` | `<Tidak dimasukkan ke dalam MVP karena merupakan fitur bonus. Fitur ini dapat dikembangkan setelah katalog, filter, dan status barang berfungsi dengan baik.>` |
+| `<Pembayaran online dan pengiriman otomatis>` | `<Tidak dimasukkan karena tidak tercantum dalam fitur wajib maupun bonus pada kasus nomor 17. Fokus sistem hanya pada pencarian informasi dan ketersediaan produk.>` |
