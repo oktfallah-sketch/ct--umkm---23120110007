@@ -146,30 +146,152 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
+| PTS | `<5>` | `<J02, J04, J05>` | `<Decomposition, Pattern Recognition, Abstraction, Algorithm Design, Evaluation>` |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 
 ### Fase PTS
 
 Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
 
-#### J01 · `<isi: judul singkat>`
+#### J01 · `<Mengisi data wawancara narasumber>`
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
+**Tanggal:** `<11 Desember 2026 (sesuaikan jika berbeda), minggu PTS.>`
 
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** `Mengetahui fitur wajib dan fitur bonus pada studi kasus UMKM nomor 17, yaitu Toko Pakaian Thrift, untuk digunakan dalam penyusunan README dan rancangan sistem.>`
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: `<ChatGPT>`) `<Saya nomor 17, tolong bantu saya mengerjakan tugas ini.>`
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+**Ringkasan jawaban AI:** `<AI membantu mengidentifikasi studi kasus nomor 17 sebagai Toko Pakaian Thrift. AI menjelaskan permasalahan utama dan membedakan fitur wajib dengan fitur bonus. Fitur wajibnya adalah katalog dengan filter ukuran, harga, kategori, dan tanda barang terjual. Fitur bonusnya adalah wishlist dan pemesanan melalui WhatsApp otomatis.>`
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Penilaian saya:** `<benar>`
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Koreksi & alasan:** `<Saya memeriksa kembali file Excel Project by Use Case UMKM(1).xlsx, pada sheet studi-kasus, baris nomor 17.
+Hasil pemeriksaan menunjukkan:
+- UMKM: Toko pakaian thrift.
+- Masalah: Setiap barang unik, sulit dicari pembeli.
+- Fitur wajib: Katalog dengan filter ukuran/harga/kategori, tandai terjual.
+- Fitur bonus: Wishlist + pesan via WhatsApp dengan detail barang otomatis.
+Jawaban AI sesuai dengan informasi pada Excel sehingga dapat digunakan sebagai dasar pengembangan proyek.
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+Koreksi tidak diperlukan. Hasil identifikasi digunakan pada README proyek bagian fitur wajib dan fitur bonus.>`
+
+**Pilar CT:** `<Decomposition>`
+
+
+#### J02 · `<Mengisi data wawancara narasumber>`
+**Tanggal:** `<11 Desember 2026 (sesuaikan jika berbeda), minggu PTS.>`
+
+**Tujuan:** `<Mendapatkan contoh pertanyaan dan jawaban wawancara untuk tiga narasumber toko pakaian thrift, yaitu pemilik, admin katalog, dan pelanggan.>`
+
+**Prompt:**
+
+> (tool AI: `<ChatGPT>`) `<Tolong buatkan contoh isinya gimana saya no 17.>`
+
+**Ringkasan jawaban AI:** `<AI membuat tiga contoh narasumber beserta lima pertanyaan dan jawaban untuk setiap narasumber. AI juga memberikan contoh kutipan langsung mengenai kesulitan pengelolaan stok, pencarian pakaian, dan informasi barang yang sudah terjual.>`
+
+**Penilaian saya:** `<kurang>`
+
+**Koreksi & alasan:** `<Jawaban AI awalnya memberikan contoh jawaban dan kutipan langsung yang terlihat seperti hasil wawancara nyata. Padahal, proyek saya menggunakan jalur narasumber simulasi. Setelah diperiksa, saya perlu membedakan data simulasi dengan hasil wawancara sebenarnya.
+Koreksi yang benar:
+- N1 adalah pemilik atau penjual toko pakaian thrift (simulasi).
+- N2 adalah admin katalog atau penjaga toko pakaian thrift (simulasi).
+- N3 adalah pembeli atau pelanggan toko pakaian thrift (simulasi).
+- Seluruh jawaban dan kutipan harus diberi keterangan simulasi.
+- Tidak boleh menyatakan narasumber memberikan izin nyata karena wawancara tidak dilakukan secara langsung.
+Bukti pemeriksaan dapat dilihat pada tabel bagian 3, yang mencantumkan keterangan (simulasi) dan realisasi Simulasi disusun.
+
+Koreksi digunakan pada file docs/01-data-lapangan.md.>`
+
+**Pilar CT:** `<Evaluation>`
+
+#### J03 · `<Menentukan pohon masalah toko thrift>`
+**Tanggal:** `<11 Desember 2026 (sesuaikan jika berbeda), minggu PTS.>`
+
+**Tujuan:** `<Membuat pohon masalah berdasarkan permasalahan utama UMKM nomor 17 untuk digunakan pada dokumen analisis masalah.>`
+
+**Prompt:**
+
+> (tool AI: `<ChatGPT>`) `<Tolong buatkan contoh isinya gimana saya no 17.>`
+
+**Ringkasan jawaban AI:** `<AI membuat pohon masalah dengan tiga cabang utama, yaitu informasi produk belum terstruktur, proses pencarian pakaian kurang efektif, dan informasi ketersediaan barang kurang jelas. AI juga memberikan contoh penyebab dan bukti dari narasumber N1, N2, dan N3.>`
+
+**Penilaian saya:** `<benar dengan pemeriksaan.>`
+
+**Koreksi & alasan:** `<Saya memeriksa kesesuaian pohon masalah dengan data lapangan simulasi.
+
+Hasil pemeriksaan:
+1. N1 menjelaskan pengelolaan stok dan perbedaan ukuran pakaian.
+2. N2 menjelaskan proses penyusunan katalog dan pemeriksaan stok.
+3. N3 menjelaskan kesulitan mencari pakaian berdasarkan ukuran, harga, dan kategori.
+Ketiga cabang masalah sudah memiliki hubungan dengan kebutuhan fitur wajib.
+
+Hasil analisis digunakan pada dokumen docs/02-problem-analysis.md.>`
+
+**Pilar CT:** `<Pattern Recognition>`
+
+#### J04 · `<Membuat model data dan ERD>`
+**Tanggal:** `<11 Desember 2026 (sesuaikan jika berbeda), minggu PTS.>`
+
+**Tujuan:** `<Membuat rancangan model data dan ERD untuk sistem katalog pakaian thrift berdasarkan fitur wajib dan atribut yang dibutuhkan.>`
+
+**Prompt:**
+
+> (tool AI: `<ChatGPT>`) `<olong isi bagian pola, model data, dan yang sengaja diabaikan untuk kasus toko pakaian thrift nomor 17.>`
+
+**Ringkasan jawaban AI:** `<AI memberikan dua entitas utama, yaitu KATEGORI dan PRODUK. AI juga membuat hubungan satu ke banyak antara kategori dan produk serta memberikan atribut seperti ID produk, nama produk, ukuran, harga, foto, dan status.>`
+
+**Penilaian saya:** `<kurang>`
+
+**Koreksi & alasan:** `<AI membuat hubungan dan atribut model data berdasarkan asumsi rancangan, bukan seluruhnya berdasarkan data yang sudah terbukti dari narasumber atau ketentuan Excel.
+
+Saya melakukan pemeriksaan kembali dengan fitur wajib nomor 17.
+
+Koreksi yang perlu diperhatikan:
+- id_produk digunakan sebagai identitas unik produk.
+- id_kategori digunakan untuk menghubungkan produk dengan kategori.
+- ukuran digunakan untuk filter ukuran.
+- harga digunakan untuk filter harga.
+- status digunakan untuk membedakan produk tersedia dan terjual.
+- Hubungan satu kategori dengan banyak produk merupakan keputusan desain yang harus dipastikan sesuai kebutuhan sistem.
+Bukti pemeriksaan dilakukan dengan mencocokkan setiap atribut dengan kebutuhan FW1, FW2, dan FW3.
+
+Koreksi digunakan pada file docs/03-model-data.md.>`
+
+**Pilar CT:** `<Abstraction>`
+
+#### J05 · `<Membuat algoritma dan uji tangan FW2>`
+**Tanggal:** `<11 Desember 2026 (sesuaikan jika berbeda), minggu PTS.>`
+
+**Tujuan:** `<Membuat algoritma filter produk berdasarkan ukuran, harga, dan kategori serta melakukan pengujian menggunakan beberapa contoh produk.>`
+
+**Prompt:**
+
+> (tool AI: `<ChatGPT>`) `<Tolong isi uji tangan FW2. Input yang dicoba, tabel langkah, variabel, dan output.>`
+
+**Ringkasan jawaban AI:** `<AI memberikan contoh pengujian dengan lima produk pakaian thrift. AI menggunakan filter ukuran L, harga Rp50.000 sampai Rp100.000, kategori Hoodie, dan status Tersedia. Hasilnya hanya satu produk yang memenuhi kriteria, yaitu Hoodie Vintage seharga Rp75.000.>`
+
+**Penilaian saya:** `<kurang>`
+
+**Koreksi & alasan:** `<AI menambahkan status Tersedia sebagai kriteria filter FW2. Padahal berdasarkan Excel nomor 17, fitur FW2 hanya mencakup filter ukuran, harga, dan kategori. Status barang terjual merupakan fitur wajib tersendiri, yaitu FW3.
+
+Saya memeriksa kembali lima data produk pada contoh uji tangan:
+Produk	Ukuran	Harga	Kategori	Status
+Hoodie Vintage	L	75.000	Hoodie	Tersedia
+Kaos Band	M	50.000	Kaos	Tersedia
+Jaket Denim	L	120.000	Jaket	Tersedia
+Hoodie Oversize	L	90.000	Hoodie	Terjual
+Hoodie Vintage S	S	60.000	Hoodie	Tersedia
+
+Hasil pemeriksaan menunjukkan:
+- Jika hanya memakai filter ukuran, harga, dan kategori, terdapat dua produk yang cocok.
+- Jika ditambahkan aturan status Tersedia, hanya satu produk yang ditampilkan.
+Dengan demikian, koreksi algoritmanya adalah memisahkan proses filter FW2 dan aturan ketersediaan FW3. Jika sistem hanya menampilkan barang yang tersedia, aturan tersebut harus ditulis sebagai aturan tambahan yang terhubung dengan FW3, bukan sebagai kriteria filter utama FW2.
+
+Koreksi digunakan pada file docs/04-algorithm.md dan hasil pengujian dicatat pada docs/05-testing.md.>`
+
+**Pilar CT:** `<Evaluation>`
 
 ### Fase PAS
 
