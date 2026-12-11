@@ -139,11 +139,13 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+`<Narasumber>`
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+`<Sumber data diperoleh melalui wawancara simulasi terhadap tiga narasumber yang memiliki keterkaitan dengan proses bisnis toko pakaian thrift. Wawancara disusun berdasarkan kebutuhan informasi mengenai pengelolaan stok barang unik, penentuan harga, kategori dan ukuran pakaian, pembaruan status barang terjual, serta proses pencarian dan pemesanan produk melalui WhatsApp.
+
+Pelaksanaan wawancara direncanakan mengikuti timeline proyek. Karena menggunakan simulasi, data wawancara disusun sebagai contoh berdasarkan kebutuhan studi kasus dan bukan hasil wawancara langsung dengan narasumber sebenarnya. Dengan demikian, tidak ada klaim izin wawancara nyata yang diberikan.>`
 
 ### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
 
@@ -151,58 +153,58 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | `<Pemilik atau penjual toko pakaian thrift>` |
+| Hubungan dengan kasus | `<Mengetahui pengelolaan stok barang unik, penentuan harga, kategori, ukuran, serta pembaruan status barang terjual.>` |
+| Cara dan lama | `<Wawancara simulasi, sekitar 15 menit.>` |
+| Izin | `<Simulasi, tidak melibatkan narasumber nyata.>` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `<Bagaimana proses pengelolaan stok pakaian thrift?>` | `<Setiap pakaian dicatat berdasarkan jenis, ukuran, harga, dan kondisi barang.>` |
+| 2 | `<Apa kesulitan dalam mengelola stok pakaian?>` | `<Setiap barang memiliki model dan ukuran berbeda sehingga sulit dikelola jika hanya menggunakan pencatatan manual.>` |
+| 3 | `<Bagaimana cara menentukan harga pakaian?>` | `<Harga ditentukan berdasarkan kondisi, model, dan kualitas pakaian.>` |
+| 4 | `<Bagaimana cara mengetahui pakaian yang sudah terjual?>` | `<Penjual perlu memperbarui informasi barang secara manual setelah transaksi selesai.>` |
+| 5 | `<Apakah membutuhkan katalog digital?>` | `<Ya, agar stok barang lebih terorganisasi dan pelanggan mudah melihat pakaian yang tersedia.>` |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "`<Setiap pakaian memiliki model dan ukuran berbeda, jadi kami membutuhkan pencatatan stok yang lebih teratur>`"
 
 #### N2
 
-| | |
+| Keterangan | Isi |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | `<Admin katalog atau penjaga toko pakaian thrift>` |
+| Hubungan dengan kasus | `<Mengetahui proses penyusunan data item unik, penanganan pertanyaan stok dan ukuran, serta alur pemesanan melalui WhatsApp.>` |
+| Cara dan lama | `<Wawancara simulasi, sekitar 10 menit.>` |
+| Izin | `<Simulasi, tidak melibatkan narasumber nyata>` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `<Bagaimana cara memasukkan data pakaian ke katalog?>` | `<Data pakaian dimasukkan dengan mencantumkan foto, nama produk, ukuran, kategori, dan harga.>` |
+| 2 | `<Apa kendala dalam mengelola katalog pakaian?>` | `<Kesulitan memperbarui data ketika ada barang baru atau barang sudah terjual.>` |
+| 3 | `<Bagaimana cara menangani pertanyaan pelanggan tentang stok dan ukuran?>` | `<Admin harus memeriksa daftar barang terlebih dahulu sebelum memberikan informasi kepada pelanggan.>` |
+| 4 | `<Bagaimana proses pemesanan melalui WhatsApp?>` | `<Pelanggan menghubungi admin dan menyampaikan pakaian yang ingin dibeli.>` |
+| 5 | `<Fitur apa yang dapat membantu pekerjaan admin?>` | `<Fitur pengelolaan katalog, filter produk, pembaruan status terjual, dan tombol WhatsApp otomatis.>` |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "`<Kami sering mendapatkan pertanyaan tentang ukuran dan ketersediaan barang, sehingga informasi katalog harus selalu diperbarui.>`"
 
 #### N3
 
-| | |
+| Keterangan | Isi |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | `<Pembeli atau pelanggan toko pakaian thrift>` |
+| Hubungan dengan kasus | `<Mengetahui cara mencari item unik berdasarkan ukuran, harga, dan kategori serta penggunaan wishlist dan pemesanan otomatis.>` |
+| Cara dan lama | `<Wawancara simulasi, sekitar 10 menit.>` |
+| Izin | `<Simulasi, tidak melibatkan narasumber nyata.>` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `<Bagaimana biasanya mencari pakaian thrift yang diinginkan?>` | `<Biasanya melihat foto produk melalui media sosial atau bertanya kepada penjual.>` |
+| 2 | `<Apa kesulitan saat mencari pakaian thrift?>` | `<Sulit menemukan barang yang sesuai dengan ukuran, harga, dan kategori yang diinginkan.>` |
+| 3 | `<Apakah informasi ketersediaan barang penting bagi pembeli?>` | `<Ya, agar tidak memilih barang yang ternyata sudah terjual.>` |
+| 4 | `<Apakah fitur wishlist akan membantu?>` | `<Ya, karena dapat menyimpan pakaian yang disukai untuk dilihat kembali.>` |
+| 5 | `<Apakah tombol pesan melalui WhatsApp otomatis dibutuhkan?>` | `<Ya, agar lebih mudah memesan barang tanpa harus mengetik informasi produk secara manual.>` |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "`<Saya ingin mencari pakaian berdasarkan ukuran dan harga serta menyimpan barang yang saya sukai agar mudah ditemukan kembali.>`"
 
 ### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
 
