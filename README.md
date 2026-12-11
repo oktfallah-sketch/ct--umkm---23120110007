@@ -13,7 +13,7 @@ Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membuka
 |---|---|
 | NIM | `<23120110007>` |
 | Nama panggilan (opsional) | `<Fallah>` |
-| Repo | `https://github.com/<oktfallah-sketch>/ct-umkm-<23120110007>` |
+| Repo | https://github.com/oktfallah-sketch/ct-umkm-23120110007` |
 
 ## 2. Kasus
 
@@ -32,13 +32,13 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `<isi: narasumber / transaksi>`
+Jalur yang saya pilih: `<narasumber>`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `<isi: misalnya pemilik usaha laundry dekat kampus>` | `<isi: UMKM sejenis kasus saya>` | `<isi: tatap muka, PTS−4>` | `<isi: belum / selesai, lihat docs/01>` |
-| N2 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
-| N3 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
+| N1 | `<Pemilik toko pakaian thrift lokal>` | `<Mengetahui pengelolaan stok barang unik, penentuan harga/kategori/ukuran, serta pembaruan status terjual>` | `<Wawancara simulasi sesuai Timeline>` | `<Simulasi disusun>` |
+| N2 | `<Admin katalog atau penjaga toko pakaian thrift>` | `<Mengetahui proses penyusunan data item unik, penanganan pertanyaan stok/ukuran, dan alur pemesanan via WhatsApp>` | `<Wawancara simulasi sesuai Timeline>` | `<Simulasi disusun>` |
+| N3 | `<Pembeli atau pelanggan toko pakaian thrift>` | `<Mengetahui cara mencari item unik berdasarkan ukuran, harga, dan kategori serta penggunaan wishlist dan pemesanan otomatis>` | `<Wawancara simulasi sesuai Timeline>` | `<Simulasi disusun>` |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
