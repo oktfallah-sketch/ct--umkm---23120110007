@@ -141,50 +141,225 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<isi: nama fitur>`
+### FW1 · `<Katalog pakaian thrift>`
 
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:** `<- id_produk (String): kode unik produk.
+- id_kategori (String): kode kategori produk.
+- nama_produk (String): nama pakaian.
+- ukuran (String): ukuran pakaian, misalnya S, M, L, XL.
+- harga (Integer): harga pakaian dalam rupiah.
+- foto (String): nama atau lokasi file foto produk.
+- status (String): status produk, yaitu Tersedia atau Terjual.>`
+**Output:** `<- Daftar katalog pakaian thrift yang menampilkan foto, nama produk, ukuran, harga, kategori, dan status.
+- Jika belum ada produk: pesan "Belum ada produk yang tersedia."
+- Jika data produk gagal dimuat: pesan "Terjadi kesalahan saat memuat katalog.">`
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
-```
+    S(["Mulai"]) --> I["Ambil data produk dari database"]
+    I --> D1{"Apakah data produk tersedia?"}
+    D1 -- "Ya" --> A1["Tampilkan katalog pakaian"]
+    A1 --> A2["Tampilkan foto, nama, ukuran, harga, kategori, dan status"]
+    D1 -- "Tidak" --> A3["Tampilkan pesan belum ada produk"]
+    A2 --> X(["Selesai"])
+    A3 --> X
+
 
 **Pseudocode**
 
 ```text
 NAMA_PROSES(input)
-  isi
-```
+  TAMPILKAN_KATALOG()
+
+    ambil seluruh data produk dari database
+
+    jika data produk berhasil dimuat maka
+        jika jumlah produk > 0 maka
+            untuk setiap produk lakukan
+                tampilkan foto produk
+                tampilkan nama produk
+                tampilkan ukuran
+                tampilkan harga
+                tampilkan kategori
+                tampilkan status
+            selesai
+        jika tidak
+            tampilkan "Belum ada produk yang tersedia"
+        selesai
+    jika tidak
+        tampilkan "Terjadi kesalahan saat memuat katalog"
+    selesai
+
+SELESAI
 
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+| K1 | `<Database belum memiliki produk.>` | `<Sistem menampilkan pesan "Belum ada produk yang tersedia.">` | `<FW1>` |
+| K2 | `<Foto produk tidak tersedia.>` | `<Sistem menampilkan gambar pengganti atau placeholder.>` | `<Atribut foto pada model data>` |
+| K3 | `<Produk memiliki status Terjual.>` | `<Produk tetap dapat ditampilkan dengan label Terjual dan tidak dianggap tersedia.>` | `<FW3>` |
 
-### FW2 · `<isi: nama fitur>`
 
-`<isi: salin empat bagian seperti FW1>`
+### FW2 · `<Filter produk berdasarkan ukuran, harga, dan kategori>`
 
-### FW3 · `<isi: nama fitur>`
+**Input:** `<- ukuran (String): ukuran pakaian yang dipilih.
+- harga_min (Integer): batas harga minimum.
+- harga_max (Integer): batas harga maksimum.
+- id_kategori (String): kategori pakaian yang dipilih.
+- status (String): status produk.>`
+**Output:** `<- Daftar produk yang sesuai dengan filter ukuran, harga, dan kategori.
+- Jika produk ditemukan: sistem menampilkan produk sesuai kriteria.
+- Jika tidak ditemukan: pesan "Produk tidak ditemukan."
+- Jika harga minimum lebih besar daripada harga maksimum: pesan "Rentang harga tidak valid.">`
 
-`<isi: salin empat bagian seperti FW1>`
+**Flowchart**
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Masukkan filter ukuran, harga, dan kategori"]
+    I --> D1{"Apakah rentang harga valid?"}
+    D1 -- "Tidak" --> A1["Tampilkan pesan rentang harga tidak valid"]
+    D1 -- "Ya" --> B["Ambil data produk dari database"]
+    B --> C["Periksa ukuran, harga, dan kategori"]
+    C --> D2{"Apakah produk sesuai filter?"}
+    D2 -- "Ya" --> A2["Tampilkan produk yang cocok"]
+    D2 -- "Tidak" --> A3["Tampilkan produk tidak ditemukan"]
+    A1 --> X(["Selesai"])
+    A2 --> X
+    A3 --> X
 
-Input yang dicoba: `<isi>`
+**Pseudocode**
+
+```text
+NAMA_PROSES(input)
+FILTER_PRODUK(ukuran, harga_min, harga_max, id_kategori)
+
+    jika harga_min > harga_max maka
+        tampilkan "Rentang harga tidak valid"
+        selesai
+    selesai
+
+    ambil data produk dari database
+    buat daftar_produk_kosong
+
+    untuk setiap produk lakukan
+
+        jika produk.status = "Tersedia"
+        dan ukuran sesuai filter
+        dan harga_min <= produk.harga <= harga_max
+        dan kategori sesuai filter maka
+
+            masukkan produk ke daftar_produk_kosong
+
+        selesai
+
+    selesai
+
+    jika jumlah daftar_produk_kosong > 0 maka
+        tampilkan daftar produk yang sesuai
+    jika tidak
+        tampilkan "Produk tidak ditemukan"
+    selesai
+
+SELESAI
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K1 | `<Pembeli memilih ukuran L, harga Rp50.000–Rp100.000, kategori Hoodie.>` | `<Sistem menampilkan produk yang memenuhi seluruh kriteria tersebut.>` | `<FW1, P2>` |
+| K2 | `<Pembeli memasukkan harga minimum lebih besar daripada harga maksimum.>` | `<Sistem menampilkan pesan "Rentang harga tidak valid.">` | `<Aturan validasi FW2>` |
+| K3 | `<Tidak ada produk yang sesuai dengan filter.>` | `<Sistem menampilkan pesan "Produk tidak ditemukan.">` | `<FW2>` |
+| K4 | `<Pembeli tidak memilih filter kategori.>` | `<Sistem mengabaikan filter kategori dan tetap mencari berdasarkan filter lainnya.>` | `<FW2>` |
+| K5 | `<Produk yang sesuai filter ternyata sudah terjual.>` | `<SProduk tidak dimasukkan ke daftar produk yang tersedia.>` | `<FW3>` |
+
+### FW3 · `<Menandai barang yang sudah terjual>`
+
+**Input:** `<- id_produk (String): kode unik produk yang akan diperbarui.
+- status (String): status produk, yaitu Tersedia atau Terjual.>`
+**Output:** `<- Jika berhasil: pesan "Status produk berhasil diperbarui menjadi Terjual."
+- Jika produk tidak ditemukan: pesan "Produk tidak ditemukan."
+- Jika produk sudah terjual: pesan "Produk sudah berstatus Terjual."
+- Jika gagal menyimpan perubahan: pesan "Gagal memperbarui status produk.">`
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Admin memilih produk"]
+    I --> B["Ambil data produk berdasarkan ID"]
+    B --> D1{"Apakah produk ditemukan?"}
+    D1 -- "Tidak" --> A1["Tampilkan produk tidak ditemukan"]
+    D1 -- "Ya" --> D2{"Apakah status sudah Terjual?"}
+    D2 -- "Ya" --> A2["Tampilkan pesan produk sudah terjual"]
+    D2 -- "Tidak" --> C["Ubah status menjadi Terjual"]
+    C --> D3{"Apakah perubahan berhasil disimpan?"}
+    D3 -- "Ya" --> A3["Tampilkan status berhasil diperbarui"]
+    D3 -- "Tidak" --> A4["Tampilkan pesan gagal memperbarui status"]
+    A1 --> X(["Selesai"])
+    A2 --> X
+    A3 --> X
+    A4 --> X
+
+**Pseudocode**
+
+```text
+NAMA_PROSES(input)
+TANDAI_TERJUAL(id_produk)
+
+    cari produk berdasarkan id_produk
+
+    jika produk tidak ditemukan maka
+        tampilkan "Produk tidak ditemukan"
+        selesai
+    selesai
+
+    jika produk.status = "Terjual" maka
+        tampilkan "Produk sudah berstatus Terjual"
+        selesai
+    selesai
+
+    ubah produk.status menjadi "Terjual"
+
+    jika perubahan berhasil disimpan maka
+        tampilkan "Status produk berhasil diperbarui menjadi Terjual"
+    jika tidak
+        tampilkan "Gagal memperbarui status produk"
+    selesai
+
+SELESAI
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K1 | `<Admin menandai produk yang masih tersedia menjadi Terjual.>` | `<Status produk berhasil berubah menjadi Terjual.>` | `<FW3>` |
+| K2 | `<Admin memilih ID produk yang tidak terdaftar.>` | `<Sistem menampilkan pesan "Produk tidak ditemukan.">` | `<Atribut id_produk pada model data>` |
+| K3 | `<Admin menandai produk yang sudah terjual kembali.>` | `<Sistem menampilkan pesan "Produk sudah berstatus Terjual.">` | `<FW3>` |
+| K4 | `<Database gagal menyimpan perubahan status.>` | `<Sistem menampilkan pesan gagal memperbarui status.>` | `<Aturan validasi FW3>` |
+
+
+### Uji tangan: FW `<FW2>`
+
+Input yang dicoba: `<- Ukuran: L
+- Harga minimum: Rp50.000
+- Harga maksimum: Rp100.000
+- Kategori: Hoodie
+- Status: Tersedia>`
 
 | Langkah | `<variabel 1>` | `<variabel 2>` |
 |---|---|---|
-| `<isi>` | | |
+| 1 |`<PRD001 – Hoodie Vintage, L, Rp75.000, Hoodie, Tersedia>` |`<Memenuhi semua kriteria>` |
+| 2 |`<PRD002 – Kaos Band, M, Rp50.000, Kaos, Tersedia>` |`<Tidak sesuai ukuran dan kategori>` | 
+| 3 |`<PRD003 – Jaket Denim, L, Rp120.000, Jaket, Tersedia>` |`<Harga melebihi batas maksimum>` |
+| 4 |`<PRD004 – Hoodie Oversize, L, Rp90.000, Hoodie, Terjual>` |`<Status tidak tersedia>` |
+| 5 |`<PRD005 – Hoodie Vintage S, S, Rp60.000, Hoodie, Tersedia>` | `<Ukuran tidak sesuai>` |
 
-Output: `<isi>`
+Output: `<- Nama produk: Hoodie Vintage
+- Ukuran: L
+- Harga: Rp75.000
+- Kategori: Hoodie
+- Status: Tersedia>`
