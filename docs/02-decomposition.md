@@ -96,9 +96,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | `<Katalog pakaian thrift yang menampilkan foto produk, nama pakaian, ukuran, harga, dan kategori.>` |
+| FW2 | `<Fitur filter produk berdasarkan ukuran, harga, dan kategori pakaian agar pembeli lebih mudah menemukan barang yang diinginkan.>` |
+| FW3 | `<Fitur untuk menandai barang yang sudah terjual agar pembeli dapat mengetahui ketersediaan produk.>` |
 
 ### 5.2 Pohon masalah
 
@@ -106,25 +106,29 @@ Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini a
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
-```
+    R["Pembeli kesulitan mencari pakaian thrift karena setiap barang memiliki model, ukuran, harga, dan ketersediaan yang berbeda"]
+
+    R --> A["1. Informasi produk belum terstruktur"]
+    R --> B["2. Proses pencarian pakaian kurang efektif"]
+    R --> C["3. Informasi ketersediaan barang kurang jelas"]
+
+    A --> A1["1.1 Data pakaian belum dikelompokkan"]
+    A --> A2["1.2 Informasi produk sulit dilihat secara lengkap"]
+    A1 --> A11["1.1.1 Ukuran dan kategori setiap pakaian berbeda"]
+
+    B --> B1["2.1 Pembeli mencari produk secara manual"]
+    B --> B2["2.2 Belum tersedia fitur penyaringan produk"]
+    B1 --> B11["2.1.1 Pembeli harus melihat foto satu per satu"]
+
+    C --> C1["3.1 Status barang belum diperbarui secara optimal"]
+    C --> C2["3.2 Pembeli sulit mengetahui barang yang masih tersedia"]
+    C1 --> C11["3.1.1 Barang yang sudah terjual masih berpotensi ditampilkan"]
+
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. `<Informasi produk belum terstruktur>` | `<N1: Pemilik atau penjual menjelaskan bahwa setiap pakaian memiliki model dan ukuran berbeda sehingga sulit dikelola menggunakan pencatatan manual.>` |
+| 2. `<Proses pencarian pakaian kurang efektif>` | `<N2: Admin katalog atau penjaga toko menjelaskan bahwa pelanggan harus bertanya dan admin perlu memeriksa barang satu per satu untuk memastikan ukuran dan stok. N3: Pembeli kesulitan menemukan pakaian berdasarkan ukuran, harga, dan kategori.>` |
+| 3. `<Informasi ketersediaan barang kurang jelas>` | `<N1: Pemilik atau penjual menjelaskan bahwa informasi barang perlu diperbarui secara manual setelah terjual. N3: Pembeli pernah mengalami barang yang diinginkan ternyata sudah terjual.>` |
